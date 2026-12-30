@@ -2,13 +2,18 @@ package com.mohamed.netshare;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.text.InputType;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -37,7 +42,7 @@ public class MainActivity extends Activity {
         tvCredit = findViewById(R.id.tvCredit);
 
         btnMain.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { doToggle(); }
+            @Override public void onClick(View v) { onBigTap(); }
         });
         btnSettings.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -55,6 +60,55 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); h.removeCallbacks(tick); h.post(tick); }
     @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
     @Override protected void onDestroy() { super.onDestroy(); if (creditAnim != null) creditAnim.cancel(); }
+
+    /**
+     * First run asks for the network name and password once, then goes straight to the
+     * phone's hotspot screen. Every tap after that is one tap, no questions.
+     */
+    private void onBigTap() {
+        boolean known = Prefs.sp(this).getBoolean("setup_done", false)
+                || Prefs.sp(this).contains("ssid");
+        if (!known) {
+            askSetup();
+            return;
+        }
+        doToggle();
+    }
+
+    private void askSetup() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+
+        final EditText etName = new EditText(this);
+        etName.setHint("اسم الشبكة");
+        etName.setText(Prefs.ssid(this));
+        box.addView(etName);
+
+        final EditText etPass = new EditText(this);
+        etPass.setHint("الباسورد");
+        etPass.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        etPass.setText(Prefs.pass(this));
+        box.addView(etPass);
+
+        new AlertDialog.Builder(this)
+                .setTitle("اسم الشبكة والباسورد")
+                .setMessage("هيتحفظوا مرة واحدة، وبعد كده الدوسة توديك على صفحة النقطة على طول.")
+                .setView(box)
+                .setPositiveButton("حفظ وتشغيل", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        String name = etName.getText().toString().trim();
+                        if (name.length() == 0) name = "AndroidNet";
+                        Prefs.setSsid(MainActivity.this, name);
+                        Prefs.setPass(MainActivity.this, etPass.getText().toString().trim());
+                        Prefs.sp(MainActivity.this).edit().putBoolean("setup_done", true).apply();
+                        doToggle();
+                    }
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
 
     /**
      * One tap: try to flip the hotspot ourselves. When the system refuses (it gives that
@@ -103,8 +157,6 @@ public class MainActivity extends Activity {
 
         if (on) {
             tvMini.setText("شغالة · " + HotspotUtils.fmtBytes(used) + " · " + Prefs.ssid(this));
-        } else if (!Prefs.sp(this).contains("ssid")) {
-            tvMini.setText("دوسة واحدة تفتحلك صفحة النقطة · اسم الشبكة والباسورد في الإعدادات");
         } else {
             tvMini.setText("مقفولة · دوسة واحدة تشغّل");
         }
