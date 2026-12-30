@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="#07080C"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="نت شير"
+            android:textColor="#00E5FF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:shadowColor="#00E5FF"
+            android:shadowRadius="12" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="مشاركة النت من تليفونك لتليفون تاني · بتحكم كامل"
+            android:textColor="#7C93A8"
+            android:textSize="13sp" />
+
+        <!-- ===== حالة النقطة ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="بقرأ حالة النقطة…"
+                android:textColor="#E8F6FF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStateHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnToggle"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_primary"
+                android:text="شغّل النقطة"
+                android:textColor="#04121A"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ===== متقفلش أبداً ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="متقفلش أبداً"
+                    android:textColor="#E8F6FF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/swNever"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNeverNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="خدمة شغالة في الخلفية بتراقب النقطة كل 3 ثواني. البطارية بتتسحب أكتر وهي شغالة، لأن التليفون مش بينام."
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnBattery"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_ghost"
+                android:text="خلّي النظام ميسيبش الخدمة"
+                android:textColor="#BFE9FF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:fontFamily="monospace"
+                android:padding="10dp"
+                android:text="مفيش أحداث لسه."
+                android:textColor="#9FE8FF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAutoOff"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_ghost"
+                android:text="افتح إعدادات النقطة (قفل الإيقاف التلقائي)"
+                android:textColor="#BFE9FF"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- ===== QR ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="كود الدخول (QR)"
+                android:textColor="#E8F6FF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="اكتب اسم الشبكة والباسورد زي ما هما في إعدادات النقطة مرة واحدة، والتليفون التاني يقرأ الكود بكاميرا عادية ويدخل لوحده."
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etSsid"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/input_bg"
+                android:hint="اسم الشبكة"
+                android:inputType="text"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textColor="#E8F6FF"
+                android:textColorHint="#5A6E80"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etPass"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:hint="الباسورد"
+                android:inputType="textVisiblePassword"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textColor="#E8F6FF"
+                android:textColorHint="#5A6E80"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnGenQr"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_ghost"
+                android:text="اعمل الكود"
+                android:textColor="#BFE9FF"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/ivQr"
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="#FFFFFF"
+                android:contentDescription="QR" />
+
+            <TextView
+                android:id="@+id/tvQrHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== الداتا ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="الداتا والوقت"
+                android:textColor="#E8F6FF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvUsed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="0 ميجا"
+                android:textColor="#00E5FF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDataNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="الرقم ده استهلاك التليفون كله من أول الجلسة، مش النقطة لوحدها. أندرويد مش بيدي تطبيق عادي يعرف استهلاك النقطة لكل تطبيق، فالرقم تقريبي وفي صالحك."
+                android:textColor="#6E8497"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvSession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etCap"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/input_bg"
+                    android:hint="سقف الداتا بالميجا"
+                    android:inputType="number"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="#E8F6FF"
+                    android:textColorHint="#5A6E80"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnSetCap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/btn_ghost"
+                    android:text="حدّد"
+                    android:textColor="#BFE9FF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvCapState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="مفيش سقف متحدد."
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etTimer"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/input_bg"
+                    android:hint="اقفل بعد كام دقيقة"
+                    android:inputType="number"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="#E8F6FF"
+                    android:textColorHint="#5A6E80"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnSetTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/btn_ghost"
+                    android:text="حدّد"
+                    android:textColor="#BFE9FF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTimerState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="مفيش تايمر."
+                android:textColor="#8FA6BA"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== الأجهزة ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="الأجهزة المتصلة"
+                    android:textColor="#E8F6FF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnRefresh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/btn_ghost"
+                    android:text="تحديث"
+                    android:textColor="#BFE9FF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDevices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="بقرأ…"
+                android:textColor="#9FE8FF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== الحدود ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="اللي التطبيق مش قادر يعمله · بصراحة"
+                android:textColor="#FFB74D"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLimits"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="أندرويد بيدي إنشاء نقطة الاتصال لتطبيقات النظام بس. يعني تطبيق عادي زي ده مش بيقدر يشغّل النقطة لوحده من غير ما تلمس الشاشة، ومش بيشتغل من غير روت، ومش بيلف حوالين قفل الشركة على المشاركة.\n\nالتطبيق بيدير النقطة ويضيف عليها التحكم: زرار، وكود QR، وعدّاد داتا، وسقف بيقفل، وتايمر، وقايمة أجهزة، ومراقبة بتفضل شغالة في الخلفية.\n\nلو التليفون قفل النقطة لوحده، الخدمة بتعرف في نفس اللحظة وتزعّقلك بإشعار بصوت وزرار واحد يرجّعها. مش وعد إنها ترجع من غير ضغطة."
+                android:textColor="#C3D4E2"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCredit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="22dp"
+            android:gravity="center"
+            android:text="المبرمج محمد ابراهيم سليمان"
+            android:textColor="#00E5FF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
