@@ -62,7 +62,9 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy() { super.onDestroy(); if (creditAnim != null) creditAnim.cancel(); }
 
     private void onBigTap() {
-        if (!Prefs.sp(this).getBoolean("setup_done", false)) {
+        // Ask once, on a fresh install. Anyone updating keeps their saved network and gets one tap.
+        boolean known = Prefs.sp(this).getBoolean("setup_done", false) || Prefs.sp(this).contains("ssid");
+        if (!known) {
             askSetup();
             return;
         }
