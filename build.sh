@@ -18,7 +18,7 @@ $BT/aapt2 link -o $OUT/base.apk -I $PLAT \
   --manifest $ROOT/app/AndroidManifest.xml \
   -R $OUT/res/resources.zip --java $OUT/gen \
   --min-sdk-version 26 --target-sdk-version 30 \
-  --version-code 3 --version-name 1.2 --auto-add-overlay
+  --version-code 4 --version-name 1.3 --auto-add-overlay
 
 echo "[3/6] javac"
 $JDK/bin/javac -encoding UTF-8 -nowarn -source 8 -target 8 -bootclasspath $PLAT -cp $ZX \
