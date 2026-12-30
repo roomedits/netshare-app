@@ -178,24 +178,28 @@ public class HotspotUtils {
         }
     }
 
-    /** Open the closest system screen that can turn the hotspot on. */
-    public static void openHotspotUi(Context c) {
-        if (Build.VERSION.SDK_INT >= 29) {
+    /**
+     * Open the phone's own hotspot screen. OEM builds name these screens differently,
+     * so try each one in turn and only give up when none of them resolves.
+     * Returns true when a screen was actually opened.
+     */
+    public static boolean openHotspotUi(Context c) {
+        String[] actions = new String[]{
+                "android.settings.TETHER_SETTINGS",
+                "android.settings.TETHER_PROVISIONING",
+                Settings.ACTION_WIRELESS_SETTINGS,
+                Settings.ACTION_SETTINGS
+        };
+        for (String action : actions) {
             try {
-                c.startActivity(new Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                return;
-            } catch (Throwable ignored) { }
+                Intent intent = new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (c.getPackageManager().resolveActivity(intent, 0) == null) continue;
+                c.startActivity(intent);
+                return true;
+            } catch (Throwable ignored) {
+            }
         }
-        try {
-            c.startActivity(new Intent("android.settings.TETHER_SETTINGS")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            return;
-        } catch (Throwable ignored) { }
-        try {
-            c.startActivity(new Intent(Settings.ACTION_WIRELESS_SETTINGS)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Throwable ignored) { }
+        return false;
     }
 
     public static String fmtBytes(long b) {
